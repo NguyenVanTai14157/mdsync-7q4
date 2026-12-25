@@ -51,7 +51,9 @@ To deploy a copy, set `API_KEY` and, for the public log, `GIST_TOKEN` (scope `gi
 
 ## Sample answer
 
-The screenshot shows `ask.py`, which uses the required system prompt verbatim.
+The AI Studio Playground did not offer File Search as a tool (checked 25 Dec 2026), so it
+cannot query this store. The screenshot shows `ask.py` instead, which calls the Gemini API
+with the required system prompt verbatim.
 
 ![OptiBot explaining how to add a YouTube video, with the article URL](docs/screenshot.png)
 
