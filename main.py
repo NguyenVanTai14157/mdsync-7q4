@@ -20,7 +20,12 @@ log = logging.getLogger("main")
 def main() -> int:
     """Run one sync and return the process exit code."""
     load_dotenv()
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    # Railway shows everything written to stderr as an error, so log to stdout.
+    logging.basicConfig(
+        stream=sys.stdout,
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s %(message)s",
+    )
     logging.getLogger("httpx2").setLevel(logging.WARNING)
 
     api_key = os.getenv("API_KEY")
