@@ -39,8 +39,15 @@ docker run -e API_KEY=... main.py
 
 ## Daily job
 
-Railway builds the `Dockerfile` and runs it every day at 01:00 UTC (`railway.json`).
-Each run logs `added`, `updated` and `skipped`. **Last run:** _link added after deployment_
+Railway builds the `Dockerfile` and runs it every day at 01:00 UTC (cron `0 1 * * *`).
+Each run logs `added`, `updated` and `skipped`. Railway logs are private, so the job also
+publishes its result to a public Gist:
+
+**[Last run](https://gist.github.com/NguyenVanTai14157/d0db0c1f9a94d1b75988d0bf5c6b8842)** ·
+[all runs](https://gist.github.com/NguyenVanTai14157/d0db0c1f9a94d1b75988d0bf5c6b8842/revisions)
+
+To deploy a copy, set `API_KEY` and, for the public log, `GIST_TOKEN` (scope `gist`) and
+`GIST_ID` as Railway variables.
 
 ## Sample answer
 
@@ -52,3 +59,4 @@ The screenshot shows `ask.py`, which uses the required system prompt verbatim.
 
 - Only the most recent articles are indexed. Raise `ARTICLE_LIMIT` to cover all of them.
 - Articles deleted from the help center are not removed from the store.
+- The job runs on a Railway trial, which ends after 30 days or $5 of usage.
