@@ -1,0 +1,4 @@
+# Send only what the image needs, so secrets and local files never enter it.
+*
+!requirements.txt
+!*.py
