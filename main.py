@@ -7,6 +7,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from report import save_report
 from scraper import scrape
 from uploader import create_client, sync
 
@@ -41,6 +42,7 @@ def main() -> int:
         result.added + result.updated,
         result.chunks,
     )
+    save_report(result)
     return 1 if result.failed else 0
 
 
